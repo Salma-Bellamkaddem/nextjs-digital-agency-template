@@ -1,16 +1,16 @@
 'use client'
 
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
 
-export default function MetaPixelPageView() {
+function PixelTracker() {
   const pathname = usePathname()
   const searchParams = useSearchParams()
 
   useEffect(() => {
-    if (typeof window.fbq !== 'function') return
+    if (typeof window === 'undefined' || typeof window.fbq !== 'function') return
 
-    const query = searchParams.toString()
+    const query = searchParams?.toString()
     const url = query ? `${pathname}?${query}` : pathname
 
     window.fbq('track', 'PageView', {
@@ -19,4 +19,12 @@ export default function MetaPixelPageView() {
   }, [pathname, searchParams])
 
   return null
+}
+
+export default function MetaPixelPageView() {
+  return (
+    <Suspense fallback={null}>
+      <PixelTracker />
+    </Suspense>
+  )
 }
