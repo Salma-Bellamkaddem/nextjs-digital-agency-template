@@ -5,7 +5,6 @@ import { AppRouterCacheProvider } from '@mui/material-nextjs/v13-appRouter'
 import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-
 import { routing } from '@/i18n/routing'
 
 import OrganizationSchema from '@/components/seo/OrganizationSchema'
@@ -17,6 +16,7 @@ import Footer from '@/components/footer/footer'
 import FloatingWhatsApp from '../_components/floating-whatsapp'
 import FloatingLanguageSwitcher from '../_components/floating-language-switcher'
 import { LayoutProps } from '../../../.next/types/app/[locale]/layout'
+import MetaPixelPageView from '../_components/analytics/meta-pixel-page-view'
 
 // Police principale latine
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -169,7 +169,30 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
             `,
           }}
         />
+        {/* Meta Pixel */}
+<Script
+  id="meta-pixel"
+  strategy="afterInteractive"
+  dangerouslySetInnerHTML={{
+    __html: `
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){
+      n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)
+      }(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+
+      fbq('init', '1892915985464618');
+      fbq('track', 'PageView');
+    `,
+  }}
+/>
       </head>
+
       <body
         className={`${plusJakartaSans.variable} ${poppins.variable} ${ibmPlexArabic.variable}`}
         style={{
@@ -183,6 +206,16 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
         }}
         suppressHydrationWarning
       >
+        {/* Meta Pixel Noscript */}
+<noscript>
+  <img
+    height="1"
+    width="1"
+    style={{ display: 'none' }}
+    src="https://www.facebook.com/tr?id=1892915985464618&ev=PageView&noscript=1"
+    alt=""
+  />
+</noscript>
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
@@ -194,6 +227,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
         </noscript>
 
         <NextIntlClientProvider locale={locale} messages={messages}>
+
+<MetaPixelPageView />
           <AppRouterCacheProvider options={{ key: 'css' }}>
             <AppContextProvider>
               <MuiThemeProvider>

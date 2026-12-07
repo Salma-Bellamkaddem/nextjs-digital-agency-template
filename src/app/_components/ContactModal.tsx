@@ -1,5 +1,5 @@
 'use client'
-
+import { trackLead } from '@/lib/meta-pixel'
 import React, { useState } from 'react'
 import Dialog from '@mui/material/Dialog'
 import DialogContent from '@mui/material/DialogContent'
@@ -161,7 +161,11 @@ const ContactModal = ({ open, onClose }: { open: boolean; onClose: () => void })
         }),
       })
       if (!res.ok) throw new Error()
-      setStatus('success')
+
+        // Track successful lead submission
+        trackLead()
+        
+        setStatus('success')
     } catch {
       setStatus('error')
     }
