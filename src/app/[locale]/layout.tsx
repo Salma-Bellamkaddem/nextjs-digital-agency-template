@@ -187,7 +187,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       'https://connect.facebook.net/en_US/fbevents.js');
 
   fbq('init', process.env.NEXT_PUBLIC_META_PIXEL_ID!);
-      fbq('track', 'PageView');
+      fbq('track' , 'PageView');
     `,
   }}
 />
