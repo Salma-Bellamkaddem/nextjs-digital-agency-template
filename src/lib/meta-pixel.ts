@@ -1,23 +1,35 @@
 'use client'
 
+export type MetaPixelFunction = {
+  (...args: unknown[]): void
+  callMethod?: (...args: unknown[]) => void
+  queue?: unknown[][]
+  push?: MetaPixelFunction
+  loaded?: boolean
+  version?: string
+}
+
 declare global {
   interface Window {
-    fbq?: (
-      action: string,
-      eventName: string,
-      params?: Record<string, unknown>
-    ) => void
+    fbq?: MetaPixelFunction
+    _fbq?: MetaPixelFunction
   }
 }
 
-export const trackLead = () => {
-  if (typeof window !== 'undefined' && window.fbq) {
-    window.fbq('track', 'Lead')
+export const trackLead = (): void => {
+  if (typeof window !== 'undefined') {
+    window.fbq?.('track', 'Lead')
   }
 }
 
-export const trackContact = () => {
-  if (typeof window !== 'undefined' && window.fbq) {
-    window.fbq('track', 'Contact')
+export const trackContact = (): void => {
+  if (typeof window !== 'undefined') {
+    window.fbq?.('track', 'Contact')
+  }
+}
+
+export const trackRegistration = (): void => {
+  if (typeof window !== 'undefined') {
+    window.fbq?.('track', 'CompleteRegistration')
   }
 }

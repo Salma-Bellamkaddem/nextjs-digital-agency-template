@@ -170,7 +170,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
           }}
         />
         {/* Meta Pixel */}
-<Script
+        <Script
   id="meta-pixel"
   strategy="afterInteractive"
   dangerouslySetInnerHTML={{
@@ -186,8 +186,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       }(window, document,'script',
       'https://connect.facebook.net/en_US/fbevents.js');
 
-  fbq('init', process.env.NEXT_PUBLIC_META_PIXEL_ID!);
-      fbq('track' , 'PageView');
+      fbq('init', '1892915985464618');
     `,
   }}
 />
