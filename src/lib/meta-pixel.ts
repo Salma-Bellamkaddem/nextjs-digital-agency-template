@@ -2,7 +2,7 @@
 
 export type MetaPixelFunction = {
   (...args: unknown[]): void
-  callMethod?: (...args: unknown[]) => void
+  callMethod?: (...args: unknown[])   => void
   queue?: unknown[][]
   push?: MetaPixelFunction
   loaded?: boolean
